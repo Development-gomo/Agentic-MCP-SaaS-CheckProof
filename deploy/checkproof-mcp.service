@@ -1,0 +1,27 @@
+# /etc/systemd/system/checkproof-mcp.service
+# Setup: useradd --system --home /opt/checkproof-mcp --shell /usr/sbin/nologin checkproof
+#        cd /opt/checkproof-mcp && npm ci && npm run build && npm prune --omit=dev
+[Unit]
+Description=CheckProof MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=checkproof
+Group=checkproof
+WorkingDirectory=/opt/checkproof-mcp
+EnvironmentFile=-/opt/checkproof-mcp/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

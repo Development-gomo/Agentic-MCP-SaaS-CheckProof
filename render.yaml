@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: checkproof-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: CHECKPROOF_API_BASE
+        value: https://www.checkproof.com/agent/v1
+      - key: API_TIMEOUT_MS
+        value: "10000"
+      - key: RATE_LIMIT_PER_MIN
+        value: "100"
+      # Render terminates TLS at one proxy hop in front of the container
+      - key: TRUST_PROXY
+        value: "1"
+      - key: EXPOSE_TOOLS
+        value: "false"
+      - key: HEALTH_DETAIL
+        value: "false"
+      - key: CHECKPROOF_CONTACT_TOKEN
+        sync: false

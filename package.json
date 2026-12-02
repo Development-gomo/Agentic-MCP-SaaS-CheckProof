@@ -1,0 +1,27 @@
+{
+  "name": "checkproof-mcp",
+  "version": "1.1.0",
+  "description": "MCP server exposing the CheckProof Agent API as tools",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "npm run build && node test/mcp.test.mjs",
+    "audit:prod": "npm audit --omit=dev --audit-level=low",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": { "node": ">=18" }
+}
