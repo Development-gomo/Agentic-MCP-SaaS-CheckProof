@@ -3,7 +3,7 @@ services:
     name: checkproof-mcp
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter
+    plan: free
     region: frankfurt
     healthCheckPath: /health
     autoDeploy: true
