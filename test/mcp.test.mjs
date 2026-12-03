@@ -76,6 +76,11 @@ await t("/health is minimal; /tools hidden by default", async () => {
   const h = await (await fetch(`http://127.0.0.1:${P1}/health`)).json(); assert.deepEqual(h, { status: "ok" });
   assert.equal((await fetch(`http://127.0.0.1:${P1}/tools`)).status, 404);
 });
+await t("plain GET /mcp -> 405 JSON pointing at the server card", async () => {
+  const r = await fetch(`http://127.0.0.1:${P1}/mcp`);
+  assert.equal(r.status, 405); assert.equal(r.headers.get("allow"), "POST");
+  assert.match((await r.json()).error.server_card, /\/\.well-known\/mcp\/server-card\.json$/);
+});
 await client.close(); mcp.kill("SIGTERM");
 
 // Proxy-aware rate limiting: with trust proxy, two X-Forwarded-For clients get separate buckets.

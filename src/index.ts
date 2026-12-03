@@ -159,6 +159,16 @@ app.get("/health", (_req, res) => {
 if (EXPOSE_TOOLS) app.get("/tools", (_req, res) => { res.json({ count: TOOLS.length, tools: TOOLS }); });
 
 app.all("/mcp", async (req, res) => {
+  // Stateless server: no server-initiated SSE stream and no sessions, so only POST is meaningful.
+  // MCP clients treat 405 on GET as "no stream offered"; a plain fetch gets a readable answer.
+  if (req.method !== "POST") {
+    res.status(405).set({ Allow: "POST", "Cache-Control": "no-store" }).json({ error: {
+      code: "method_not_allowed",
+      message: "This is a Model Context Protocol endpoint (Streamable HTTP, stateless). Send JSON-RPC requests with POST, Content-Type: application/json and Accept: application/json, text/event-stream.",
+      server_card: "https://www.checkproof.com/.well-known/mcp/server-card.json",
+    } });
+    return;
+  }
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   const server = buildServer(req.ip ?? "unknown");
   res.on("close", () => { transport.close().catch(() => {}); server.close().catch(() => {}); });
